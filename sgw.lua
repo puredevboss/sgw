@@ -159,9 +159,9 @@ local function clearBotESP()
     end
 end
 
-local Dummies = workspace:FindFirstChild("Dummies")
 task.spawn(function()
     while _G.__botESP and _G.__botESP.running do
+        local Dummies = workspace:FindFirstChild("Dummies")
         if _G.__botESP.enabled and Dummies then
             for _, c in ipairs(Dummies:GetChildren()) do
                 if c.ClassName == "Model" and not _G.__botESP.tracked[c.Name] then
